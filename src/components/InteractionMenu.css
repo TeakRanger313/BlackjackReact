@@ -1,5 +1,5 @@
 input [type=number]
 {
-    appearance: initial;
+    appearance: none;
     -moz-appearance: textfield;
 }

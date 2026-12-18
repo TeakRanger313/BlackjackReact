@@ -4,7 +4,7 @@ const Card = (props) => {
 
     return (
         <p>
-            {card.rank} card
+            {card.rank + " " + card.suit}
         </p>    
     );
 };

@@ -12,7 +12,6 @@ function App() {
     { suit: "clubs"},
     { suit: "spades"},
   ];
-
   const RANKS = [
     { rank: "A", points: 11, altPoints: 1 },
     { rank: "2", points: 2 },
@@ -29,7 +28,7 @@ function App() {
     { rank: "K", points: 10 },
   ];
 
-  const allCards = SUITS.flatMap((suit) =>
+  const allCards = SUITS.flatMap(({suit}) =>
     RANKS.map(({ rank, points, altPoints }) => ({
       suit,
       rank,
@@ -38,26 +37,26 @@ function App() {
     }))
   );
 
-  let drawnCard;
-  useEffect(() => {
-    drawnCard = {suit: "", rank: "", points: 0}
-  }, [])
-  function CardDrawnHandler(newCard) {
-    drawnCard = newCard;
-  }
+  const [drawnCard, setDrawnCard] = useState({suit: "", rank: "", points: 0})
 
   const [lastAction, setLastAction] = useState("");
   
   const [availableCards, setAvailableCards] = useState(allCards);
   useEffect(() => {
-    setAvailableCards(availableCards.filter((card) => (card.suit != drawnCard.suit && card.rank != drawnCard.rank)))
-  }
-  , [drawnCard])
+    setAvailableCards(availableCards.filter((card) => (card.suit + card.rank != drawnCard.suit + drawnCard.rank)))
+  }, [drawnCard])
+
+  const [playerPoints, setPlayerPoints] = useState(0);
+  useEffect(() => {
+    if(playerPoints > 21) {
+      console.log("Bust");
+    }
+  }, [playerPoints])
 
   return (
     <>
       <Dealer />
-      <Player action={lastAction}/>
+      <Player action={lastAction} onAction={setLastAction} cards={availableCards} onCardDraw={setDrawnCard} onPoints={setPlayerPoints}/>
       <InteractionMenu onAction={setLastAction}/>
     </>
   )

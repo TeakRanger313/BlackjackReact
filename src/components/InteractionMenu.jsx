@@ -10,6 +10,9 @@ const InteractionMenu = (props) => {
     const lowerStake = () => {
         setStake(stake - 5);
     };
+    const performAction = (event) => {
+        props.onAction(event.target.innerHTML.toLowerCase());
+    };
 
     return (
         <div className="interaction">
@@ -19,10 +22,10 @@ const InteractionMenu = (props) => {
                 <button onClick={lowerStake}>Down</button>
             </div>
             <div className="actionHandler">
-                <button>Hit</button>
-                <button>Stand</button>
-                <button>Split</button>
-                <button>Double</button>
+                <button onClick={performAction}>Hit</button>
+                <button onClick={performAction}>Stand</button>
+                <button onClick={performAction}>Split</button>
+                <button onClick={performAction}>Double</button>
             </div>
         </div>
     );
