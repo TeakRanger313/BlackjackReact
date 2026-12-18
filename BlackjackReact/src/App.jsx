@@ -39,10 +39,15 @@ function App() {
   );
 
   let drawnCard;
+  useEffect(() => {
+    drawnCard = {suit: "", rank: "", points: 0}
+  }, [])
   function CardDrawnHandler(newCard) {
     drawnCard = newCard;
   }
 
+  const [lastAction, setLastAction] = useState("");
+  
   const [availableCards, setAvailableCards] = useState(allCards);
   useEffect(() => {
     setAvailableCards(availableCards.filter((card) => (card.suit != drawnCard.suit && card.rank != drawnCard.rank)))
@@ -52,8 +57,8 @@ function App() {
   return (
     <>
       <Dealer />
-      <Player />
-      <InteractionMenu onCardDrawn={CardDrawnHandler}/>
+      <Player action={lastAction}/>
+      <InteractionMenu onAction={setLastAction}/>
     </>
   )
 }

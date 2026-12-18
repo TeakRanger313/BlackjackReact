@@ -14,15 +14,15 @@ const InteractionMenu = (props) => {
     return (
         <div className="interaction">
             <div className="stakeHandler">
-                <input type="number" value={stake}/>
+                <input type="number" value={stake} readOnly/>
                 <button onClick={raiseStake}>Up</button>
                 <button onClick={lowerStake}>Down</button>
             </div>
             <div className="actionHandler">
-                <button onClick={HitHandler}>Hit</button>
-                <button onClick={StandHandler}>Stand</button>
-                <button onClick={SplitHandler}>Split</button>
-                <button onClick={DoubleHandler}>Double</button>
+                <button>Hit</button>
+                <button>Stand</button>
+                <button>Split</button>
+                <button>Double</button>
             </div>
         </div>
     );
