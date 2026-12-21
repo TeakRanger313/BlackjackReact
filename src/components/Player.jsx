@@ -21,6 +21,7 @@ const Player = (props) => {
                 props.onCardDraw(drawnCard);
                 props.onAction("");
                 break;
+
         };
     }
 
